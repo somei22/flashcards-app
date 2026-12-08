@@ -51,10 +51,57 @@ abstract final class AppStrings {
   static const errSideTooLong = 'Не длиннее 1000 символов';
   static const errDeckNotFound = 'Колода не найдена';
   static const errCardNotFound = 'Карточка не найдена';
+  static const errDeckEmpty = 'В колоде нет карточек для обучения';
+  static const errSessionNotFound = 'Результаты сессии не найдены';
   static const errPageNotFound = 'Страница не найдена';
   static const errStorage = 'Не удалось прочитать или сохранить данные';
   static const errUnknown = 'Что-то пошло не так. Попробуйте ещё раз';
 
-  // Заглушки следующих этапов
-  static const comingSoon = 'Этот экран появится на следующем этапе';
+  // Обучение
+  static const know = 'Знаю';
+  static const dontKnow = 'Не знаю';
+  static const question = 'Вопрос';
+  static const answer = 'Ответ';
+  static const tapToFlip = 'Нажмите на карточку, чтобы увидеть ответ';
+  static const chooseAnswer = 'Вы знали ответ?';
+  static const exit = 'Выйти';
+  static const exitStudyTitle = 'Выйти из обучения?';
+  static const exitStudyMessage =
+      'Уже сохранённые ответы останутся, но сессия не попадёт в статистику.';
+  static String positionOf(int current, int total) => '$current из $total';
+
+  // Результаты
+  static const resultsTitle = 'Результаты';
+  static const knownPercent = 'ответов «Знаю»';
+  static const cardsPassed = 'Пройдено карточек';
+  static const knownAnswers = 'Ответов «Знаю»';
+  static const unknownAnswers = 'Ответов «Не знаю»';
+  static const masteredInDeck = 'Освоено в колоде';
+  static const completedAt = 'Завершено';
+  static const repeatStudy = 'Повторить';
+  static const backToDeck = 'К колоде';
+
+  // Статистика
+  static const noStatsTitle = 'Статистики пока нет';
+  static const noStatsMessage = 'Создайте колоду и пройдите первое обучение.';
+  static const byDecks = 'По колодам';
+  static const sessionHistory = 'История сессий';
+  static const noSessionsYet = 'Завершённых сессий пока нет';
+  static const statDecks = 'Колод';
+  static const statCards = 'Карточек';
+  static const statMastered = 'Освоено';
+  static const statToReview = 'Требуют повторения';
+  static const statKnown = 'Ответов «Знаю»';
+  static const statUnknown = 'Ответов «Не знаю»';
+  static const statSessions = 'Завершено сессий';
+  static const statViewed = 'Просмотрено в сессиях';
+
+  // Настройки
+  static const settings = 'Настройки';
+  static const themeTitle = 'Тема оформления';
+  static const themeSystem = 'Системная';
+  static const themeLight = 'Светлая';
+  static const themeDark = 'Тёмная';
+  static const themeHint =
+      'Системная тема следует настройкам устройства. Выбор сохраняется между запусками.';
 }

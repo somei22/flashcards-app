@@ -47,6 +47,12 @@ class FlashcardsCubit extends Cubit<FlashcardsState> {
     }
   }
 
+  /// Перечитывает текущую колоду (например, после обучения изменился прогресс).
+  Future<void> refresh() async {
+    final id = _deckId;
+    if (id != null) await load(id);
+  }
+
   /// Ищет карточку в уже загруженном списке (для экрана редактирования).
   Flashcard? findCard(String deckId, String cardId) {
     final s = state;

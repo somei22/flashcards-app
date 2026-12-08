@@ -96,9 +96,7 @@ class _DeckPageState extends State<DeckPage> {
             // Пустую колоду учить нельзя — кнопка недоступна.
             onPressed: cards.isEmpty
                 ? null
-                : () => context.push('/decks/${deck.id}/study').then((_) {
-                      if (context.mounted) cubit.load(deck.id);
-                    }),
+                : () => context.push('/decks/${deck.id}/study'),
             icon: const Icon(Icons.play_arrow),
             label: const Text(AppStrings.startStudy),
           ),

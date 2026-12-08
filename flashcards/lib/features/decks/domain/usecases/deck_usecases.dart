@@ -2,6 +2,7 @@ import 'package:uuid/uuid.dart';
 
 import '../../../../core/utils/validators.dart';
 import '../../../flashcards/domain/repositories/flashcard_repository.dart';
+import '../../../study/domain/repositories/study_session_repository.dart';
 import '../entities/deck.dart';
 import '../entities/deck_summary.dart';
 import '../repositories/deck_repository.dart';
@@ -96,17 +97,18 @@ class UpdateDeckUseCase {
   }
 }
 
-/// Удаляет колоду вместе со всеми карточками и их прогрессом.
-/// TODO(этап 2): удалять также учебные сессии колоды.
+/// Удаляет колоду вместе со всеми карточками, их прогрессом и учебными сессиями.
 class DeleteDeckUseCase {
-  const DeleteDeckUseCase(this._decks, this._cards);
+  const DeleteDeckUseCase(this._decks, this._cards, this._sessions);
 
   final DeckRepository _decks;
   final FlashcardRepository _cards;
+  final StudySessionRepository _sessions;
 
   Future<void> call(String id) async {
     await _decks.getDeck(id); // NotFoundException, если уже удалена
     await _cards.deleteByDeck(id);
+    await _sessions.deleteByDeck(id);
     await _decks.deleteDeck(id);
   }
 }

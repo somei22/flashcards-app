@@ -5,6 +5,10 @@ import '../../features/decks/presentation/pages/deck_form_page.dart';
 import '../../features/decks/presentation/pages/home_page.dart';
 import '../../features/flashcards/presentation/pages/card_form_page.dart';
 import '../../features/flashcards/presentation/pages/deck_page.dart';
+import '../../features/settings/presentation/pages/settings_page.dart';
+import '../../features/statistics/presentation/pages/statistics_page.dart';
+import '../../features/study/presentation/pages/results_page.dart';
+import '../../features/study/presentation/pages/study_page.dart';
 import '../strings/app_strings.dart';
 import '../widgets/common_widgets.dart';
 
@@ -38,34 +42,15 @@ GoRouter buildRouter() => GoRouter(
             cardId: s.pathParameters['cardId'],
           ),
         ),
-        // TODO(этап 2): режим обучения и результаты сессии.
         GoRoute(
           path: '/decks/:deckId/study',
-          builder: (_, __) => const _Placeholder(title: 'Обучение'),
+          builder: (_, s) => StudyPage(deckId: s.pathParameters['deckId']!),
         ),
         GoRoute(
           path: '/study/:sessionId/results',
-          builder: (_, __) => const _Placeholder(title: 'Результаты'),
+          builder: (_, s) => ResultsPage(sessionId: s.pathParameters['sessionId']!),
         ),
-        // TODO(этап 3): статистика.
-        GoRoute(
-          path: '/statistics',
-          builder: (_, __) => const _Placeholder(title: AppStrings.statistics),
-        ),
+        GoRoute(path: '/statistics', builder: (_, __) => const StatisticsPage()),
+        GoRoute(path: '/settings', builder: (_, __) => const SettingsPage()),
       ],
     );
-
-class _Placeholder extends StatelessWidget {
-  const _Placeholder({required this.title});
-
-  final String title;
-
-  @override
-  Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: Text(title)),
-        body: const MessageView(
-          icon: Icons.construction_outlined,
-          title: AppStrings.comingSoon,
-        ),
-      );
-}

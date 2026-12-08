@@ -23,6 +23,11 @@ class HomePage extends StatelessWidget {
             tooltip: AppStrings.statistics,
             onPressed: () => context.push('/statistics'),
           ),
+          IconButton(
+            icon: const Icon(Icons.settings_outlined),
+            tooltip: AppStrings.settings,
+            onPressed: () => context.push('/settings'),
+          ),
         ],
       ),
       body: BlocBuilder<DecksCubit, DecksState>(
