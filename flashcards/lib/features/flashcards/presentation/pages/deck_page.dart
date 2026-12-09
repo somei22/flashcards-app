@@ -83,12 +83,24 @@ class _DeckPageState extends State<DeckPage> {
             )
           : _CardsList(deck: deck, cards: cards, onDelete: (c) => _deleteCard(context, c)),
       floatingActionButton: cards.isEmpty
-          ? null
-          : FloatingActionButton.extended(
-              onPressed: () => context.push('/decks/${deck.id}/cards/create'),
-              icon: const Icon(Icons.add),
-              label: const Text(AppStrings.addCard),
+    ? null
+    : Padding(
+        padding: const EdgeInsets.only(bottom: 8),
+        child: SizedBox(
+          width: double.infinity,
+          height: 52,
+          child: FloatingActionButton.extended(
+            onPressed: () =>
+                context.push('/decks/${deck.id}/cards/create'),
+            icon: const Icon(Icons.add),
+            label: const Text('Создать карточку'),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16),
             ),
+          ),
+        ),
+      ),
+floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
       bottomNavigationBar: SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),

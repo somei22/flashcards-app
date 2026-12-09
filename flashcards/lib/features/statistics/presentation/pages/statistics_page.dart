@@ -98,15 +98,13 @@ class _SummaryGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final items = <(String, int)>[
-      (AppStrings.statDecks, stats.totalDecks),
-      (AppStrings.statCards, stats.totalCards),
-      (AppStrings.statMastered, stats.masteredCards),
-      (AppStrings.statToReview, stats.cardsToReview),
-      (AppStrings.statKnown, stats.knownAnswers),
-      (AppStrings.statUnknown, stats.unknownAnswers),
-      (AppStrings.statSessions, stats.completedSessions),
-      (AppStrings.statViewed, stats.viewedCards),
-    ];
+  (AppStrings.statDecks, stats.totalDecks),
+  (AppStrings.statCards, stats.totalCards),
+  (AppStrings.statMastered, stats.masteredCards),
+  (AppStrings.statToReview, stats.cardsToReview),
+  (AppStrings.statKnown, stats.knownAnswers),
+  (AppStrings.statUnknown, stats.unknownAnswers),
+  ];
     return LayoutBuilder(
       builder: (context, constraints) {
         const gap = 12.0;
